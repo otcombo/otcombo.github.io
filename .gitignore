@@ -1,2 +1,10 @@
 
 *.sketch
+
+# Node.js
+node_modules/
+.env
+.env.local
+
+# Build artifacts
+.DS_Store

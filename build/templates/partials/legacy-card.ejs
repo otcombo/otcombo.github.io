@@ -1,0 +1,20 @@
+<%
+// Map slug to section CSS class and link
+const sectionClasses = {
+  'echo': 'section-echo',
+  'wechat': 'section-wechat',
+  'ddz': 'section-ddz',
+  'flyme': 'section-flyme',
+  'qq': 'section-qq',
+  'old-days': 'section-olddays'
+};
+
+const sectionClass = sectionClasses[project.slug] || 'section-new';
+const htmlFile = project.slug + '.html';
+%>
+    <section class="section <%= sectionClass %>" onclick="location.href='<%= htmlFile %>';">
+      <div class="content">
+        <h1 class="font-section-title"><%= project.name %></h1>
+        <p class="font-section-desc"><%= project.cardDescription %></p>
+      </div>
+    </section>

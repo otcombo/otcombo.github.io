@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= project.name %> | Han Li</title>
+    <link rel='shortcut icon' type='image/png' href='images/favicon.png'/>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
+    <script type='text/javascript' src='addons/jquery.mousewheel.min.js'></script>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/style-new-project.css">
+    <link rel="stylesheet" type="text/css" href="css/style-work.css">
+    <style>
+      :root {
+        --COLOR-BG: <%= project.themeColor %>;
+        --COLOR-BG-HOVER: <%= adjustColor(project.themeColor, 20) %>;
+        --COLOR-FONT: <%= getContrastColor(project.themeColor) %>;
+      }
+    </style>
+    <script type='text/javascript'>
+      window.onload = function () {
+        document.getElementById("loading").style.right = "120%";
+        document.getElementById("loading").style.opacity = "0";
+      }
+      $(document).ready(function () {
+        $('html, body, *').mousewheel(function (e) {
+          this.scrollLeft += (e.deltaX - e.deltaY)*e.deltaFactor;
+          if (e && e.preventDefault) {
+            e.preventDefault();
+          } else {
+            window.event.returnValue = false;
+          }
+        });
+      });
+      document.addEventListener("WeixinJSBridgeReady", function () {
+        video.play();
+        video.pause();
+      }, false)
+    </script>
+  </head>
+  <body>
+    <div id="loading">
+      <svg width="70" height="70" viewbox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="loading-svg" d="M26 21V41L36 43V23V32.5L46 35V25V47" stroke="#2C7632" stroke-width="4"/>
+      </svg>
+    </div>
+    <div id="home" onclick="location.href='index.html';">
+      <svg width="70" height="70" viewbox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect class="svg-bg" width="70" height="70" fill="white"/>
+        <path class="svg-home" d="M46 45H24L24 30.4093L35.3667 21L46 30.4093V47" stroke="white" stroke-width="4"/>
+        <path class="svg-lh" d="M26 21V41L36 43V23V32.5L46 35V25V47" stroke="#2C7632" stroke-width="4"/>
+      </svg>
+    </div>
+
+    <div class="wrapper">
+
+      <!-- Opening Section -->
+      <section class="openning">
+        <h1 class="font-section-title"><%= project.name %></h1>
+        <span class="divider divider-adjust"></span>
+        <div class="brief">
+<% if (project.content && project.content.brief) { %>
+<% project.content.brief.forEach(function(paragraph) { %>
+          <p class="font-section-desc"><%= paragraph %></p>
+<% }); %>
+<% } %>
+        </div>
+      </section>
+
+<% if (project.content && project.content.showcases) { %>
+<% project.content.showcases.forEach(function(showcase, index) { %>
+      <!-- Showcase Section <%= index + 1 %> -->
+      <section class="showcase">
+<% if (showcase.title || showcase.description.length > 0) { %>
+        <div class="showcase-desc">
+<% if (showcase.title) { %>
+          <h2 class="font-showcase-title"><%= showcase.title %></h2>
+<% } %>
+<% showcase.description.forEach(function(desc) { %>
+          <p class="font-showcase-desc"><%= desc %></p>
+<% }); %>
+        </div>
+<% } %>
+<% if (showcase.items && showcase.items.length > 0) { %>
+        <div class="showcase-wrapper">
+<% showcase.items.forEach(function(item) { %>
+<% if (item.type === 'image') { %>
+<% if (item.marker === 'phone' || item.marker === 'phone-dark') { %>
+          <div class="phone <%= item.marker === 'phone-dark' ? 'bg-dark' : 'bg-light' %>">
+            <div class="cover <%= item.marker === 'phone-dark' ? 'dark' : 'light' %>"></div>
+            <img src="<%= item.localPath || item.url %>" alt="<%= item.caption || '' %>">
+          </div>
+<% } else if (item.marker === 'full') { %>
+          <img class="nomargin" src="<%= item.localPath || item.url %>" alt="<%= item.caption || '' %>">
+<% } else { %>
+          <img src="<%= item.localPath || item.url %>" alt="<%= item.caption || '' %>">
+<% } %>
+<% } else if (item.type === 'video') { %>
+          <video autoplay="autoplay" loop="loop" muted="muted" preload="auto" webkit-playsinline="true" playsinline="true" x5-video-player-type="h5" x-webkit-airplay="allow">
+            <source src="<%= item.localPath || item.url %>" type="video/mp4"/>
+            YOUR BROWSER DOESN'T SUPPORT VIDEO.
+          </video>
+<% } else if (item.type === 'embed') { %>
+          <iframe src="<%= item.url %>" frameborder="0" allowfullscreen></iframe>
+<% } %>
+<% }); %>
+        </div>
+<% } %>
+      </section>
+<% }); %>
+<% } %>
+
+      <!-- Ending Section -->
+<% if (nextProject) { %>
+      <section class="ending next" onclick="location.href='<%= nextProject.slug %>.html';">
+        <div class="button">
+          <div class="arrow"></div>
+          <div class="line"></div>
+        </div>
+        <div class="title">
+          <span class="font-section-desc">UP NEXT</span>
+          <h1 class="font-section-title"><%= nextProject.name %></h1>
+        </div>
+      </section>
+<% } else { %>
+      <section class="ending next" onclick="location.href='index.html';">
+        <div class="button">
+          <div class="arrow"></div>
+          <div class="line"></div>
+        </div>
+        <div class="title">
+          <span class="font-section-desc">BACK TO</span>
+          <h1 class="font-section-title">Home</h1>
+        </div>
+      </section>
+<% } %>
+
+    </div>
+  </body>
+</html>

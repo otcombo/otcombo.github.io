@@ -1,0 +1,20 @@
+{
+  "name": "otcombo-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website with Notion integration",
+  "type": "module",
+  "scripts": {
+    "build": "node build/index.js",
+    "serve": "npx serve ."
+  },
+  "dependencies": {
+    "@notionhq/client": "^2.2.14",
+    "ejs": "^3.1.9",
+    "marked": "^11.1.1",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

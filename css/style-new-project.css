@@ -1,0 +1,52 @@
+/**
+ * Styles for new projects generated from Notion
+ * Uses CSS variables for theming:
+ * --COLOR-BG: Background color for opening/ending sections
+ * --COLOR-BG-HOVER: Hover state for ending section
+ * --COLOR-FONT: Text color
+ */
+
+/* Opening section divider height adjustment */
+.divider-adjust {
+  height: 16rem;
+}
+
+/* Showcase section iframe for embedded videos */
+.showcase iframe {
+  width: 100%;
+  max-width: 80rem;
+  height: 45rem;
+  border: none;
+}
+
+/* Phone container adjustments for new projects */
+.showcase-wrapper .phone {
+  flex-shrink: 0;
+}
+
+/* Full-width image class */
+.showcase-wrapper img.nomargin {
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Video in showcase */
+.showcase-wrapper video {
+  max-width: 80rem;
+  height: auto;
+}
+
+/* Responsive adjustments */
+@media (max-height: 800px) {
+  .showcase iframe {
+    max-width: 60rem;
+    height: 34rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .showcase iframe {
+    max-width: 90vw;
+    height: 50vw;
+  }
+}

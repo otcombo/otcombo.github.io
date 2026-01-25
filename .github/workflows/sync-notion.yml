@@ -1,0 +1,61 @@
+# Sync content from Notion to GitHub Pages
+# Runs daily at UTC 00:00 and can be triggered manually
+
+name: Sync from Notion
+
+on:
+  schedule:
+    - cron: '0 0 * * *'  # Every day at UTC 00:00
+  workflow_dispatch:      # Manual trigger
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync from Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_LEGACY_DB: ${{ secrets.NOTION_LEGACY_DB }}
+          NOTION_NEW_PROJECTS_DB: ${{ secrets.NOTION_NEW_PROJECTS_DB }}
+        run: node build/index.js
+
+      - name: Check for changes
+        id: check_changes
+        run: |
+          git add -A
+          if git diff --staged --quiet; then
+            echo "changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "changes=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Commit and push changes
+        if: steps.check_changes.outputs.changes == 'true'
+        run: |
+          git config user.name 'GitHub Actions'
+          git config user.email 'actions@github.com'
+          git commit -m "Sync content from Notion
+
+          Automated sync from Notion databases.
+          Triggered by: ${{ github.event_name }}"
+          git push
+
+      - name: No changes to commit
+        if: steps.check_changes.outputs.changes == 'false'
+        run: echo "No changes detected from Notion sync"
