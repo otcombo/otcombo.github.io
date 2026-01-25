@@ -28,7 +28,7 @@ export class NotionClient {
       sorts: [
         {
           property: 'Order',
-          direction: 'ascending',
+          direction: 'descending',
         },
       ],
     });
@@ -52,7 +52,7 @@ export class NotionClient {
       sorts: [
         {
           property: 'Order',
-          direction: 'ascending',
+          direction: 'descending',
         },
       ],
     });
@@ -297,6 +297,6 @@ export class NotionClient {
     ]);
 
     const all = [...legacy, ...newProjects];
-    return all.sort((a, b) => a.order - b.order);
+    return all.sort((a, b) => b.order - a.order);
   }
 }
